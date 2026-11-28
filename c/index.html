@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚖️ 법정 소환장 - 판사님 얘가요</title>
+<meta property="og:title" content="⚖️ 법정 소환장이 도착했어요">
+<meta property="og:description" content="판사님 얘가요 - AI 판사가 싸움을 판결해 드려요. 24시간 안에 입장을 써주세요.">
+<meta name="robots" content="noindex">
+<style>
+  body { margin: 0; font-family: -apple-system, "Pretendard", "Noto Sans KR", sans-serif; background: #f6f4ef; color: #222; }
+  main { max-width: 420px; margin: 0 auto; padding: 40px 20px; text-align: center; }
+  .seal { font-size: 56px; }
+  h1 { font-size: 22px; margin: 12px 0 8px; }
+  p { line-height: 1.6; color: #555; font-size: 15px; }
+  a.btn { display: block; margin: 14px 0; padding: 16px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 16px; }
+  .primary { background: #3b2f8f; color: #fff; }
+  .secondary { background: #fff; color: #3b2f8f; border: 1px solid #3b2f8f; }
+  .note { font-size: 13px; color: #888; margin-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="seal">⚖️</div>
+  <h1>법정 소환장이 도착했어요</h1>
+  <p>상대가 당신을 <b>판사님 얘가요</b> 법정에 소환했어요.<br>24시간 안에 앱에서 내 입장을 쓰면 판사가 바로 판결해요.</p>
+  <a id="open" class="btn primary" href="#">앱에서 소환장 열기</a>
+  <a id="install" class="btn secondary" href="#">앱 설치하기</a>
+  <p class="note">앱이 없으면 설치 후 처음 열 때 소환장이 자동으로 열려요.<br>판결이 끝난 사건은 7일 뒤 지워져요.</p>
+</main>
+<script>
+  var id = new URLSearchParams(location.search).get("id") || "";
+  if (!/^[A-Za-z0-9]{20}$/.test(id)) id = "";
+  var pkg = "com.dorans.pansanim";
+  var store = "https://play.google.com/store/apps/details?id=" + pkg +
+    (id ? "&referrer=" + encodeURIComponent("case=" + id) : "");
+  var intent = "intent://case?id=" + id + "#Intent;scheme=pansanim;package=" + pkg +
+    ";S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
+  document.getElementById("open").href = /Android/i.test(navigator.userAgent) ? intent : store;
+  document.getElementById("install").href = store;
+</script>
+</body>
+</html>
