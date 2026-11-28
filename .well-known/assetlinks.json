@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.dorans.pansanim",
+    "sha256_cert_fingerprints": [
+      "F0:D1:19:32:F6:5E:BC:12:48:D0:BA:55:B0:93:B8:B9:6C:E4:9D:7B:2D:41:3B:E0:0B:80:3A:C9:FB:F0:1C:AF"
+    ]
+  }
+}]
