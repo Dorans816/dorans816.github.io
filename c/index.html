@@ -5,32 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>⚖️ 법정 소환장 - 판사님 얘가요</title>
 <meta property="og:title" content="⚖️ 법정 소환장이 도착했어요">
-<meta property="og:description" content="판사님 얘가요 - AI 판사가 싸움을 판결해 드려요. 24시간 안에 입장을 써주세요.">
+<meta property="og:description" content="판사님 얘가요 - AI 판사가 싸움을 판결해 드려요. 앱에서 내 입장을 써주세요.">
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Jua&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; font-family: -apple-system, "Pretendard", "Noto Sans KR", sans-serif; background: #f6f4ef; color: #222; }
-  main { max-width: 420px; margin: 0 auto; padding: 40px 20px; text-align: center; }
-  .seal { font-size: 56px; }
-  h1 { font-size: 22px; margin: 12px 0 8px; }
-  p { line-height: 1.6; color: #555; font-size: 15px; }
-  a.btn { display: block; margin: 14px 0; padding: 16px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 16px; }
-  .primary { background: #3b2f8f; color: #fff; }
-  .secondary { background: #fff; color: #3b2f8f; border: 1px solid #3b2f8f; }
-  .note { font-size: 13px; color: #888; margin-top: 20px; }
+  body { margin: 0; background: #F6EEDF; color: #2E1C11; font-family: -apple-system, "Noto Sans KR", sans-serif; line-height: 1.6; }
+  .bench { background: #4A2F1E; text-align: center; padding: 22px 16px 0; }
+  .brand { font-family: "Jua", sans-serif; color: #E2C98F; font-size: 18px; letter-spacing: 1px; }
+  .judges { display: flex; justify-content: center; align-items: flex-end; gap: 6px; margin-top: 10px; height: 190px; }
+  .judges img { height: 150px; }
+  .judges img.one { height: 190px; }
+  .desk { height: 14px; background: #7A4E2D; }
+  .gold { height: 5px; background: #C9A24A; }
+  main { max-width: 440px; margin: 0 auto; padding: 24px 20px 40px; text-align: center; }
+  .judge-name { font-family: "Jua", sans-serif; font-size: 22px; color: #4A2F1E; margin: 0; }
+  .judge-desc { color: #6B5443; font-size: 15px; margin: 2px 0 0; }
+  h1 { font-family: "Jua", sans-serif; font-weight: 400; font-size: 26px; margin: 18px 0 6px; line-height: 1.4; }
+  .topic { font-family: "Gowun Batang", serif; font-weight: 700; color: #4A2F1E; font-size: 22px; background: #FFFBF3;
+           border: 1px solid #E3D3B6; border-radius: 14px; padding: 14px 16px; margin: 14px 0 6px; }
+  .topic small { display: block; font-family: -apple-system, "Noto Sans KR", sans-serif; font-weight: 400; color: #6B5443; font-size: 13px; }
+  p { font-size: 16px; color: #4A3628; margin: 10px 0; }
+  .warn { color: #8A5A1E; font-weight: 700; }
+  a.btn { display: block; margin: 14px 0; padding: 17px; border-radius: 14px; text-decoration: none; font-family: "Jua", sans-serif; font-size: 19px; }
+  .primary { background: #4A2F1E; color: #F6EEDF; border: 2px solid #C9A24A; }
+  .secondary { background: transparent; color: #4A2F1E; border: 1.5px solid #4A2F1E; }
+  .note { font-size: 13px; color: #6B5443; margin-top: 18px; }
 </style>
 </head>
 <body>
+<div class="bench">
+  <div class="brand">판사님 얘가요 법정</div>
+  <div class="judges" id="judges"></div>
+</div>
+<div class="desk"></div><div class="gold"></div>
 <main>
-  <div class="seal">⚖️</div>
-  <h1>법정 소환장이 도착했어요</h1>
-  <p>상대가 당신을 <b>판사님 얘가요</b> 법정에 소환했어요.<br>24시간 안에 앱에서 내 입장을 쓰면 판사가 바로 판결해요.</p>
+  <div id="judgeInfo" hidden>
+    <p class="judge-name" id="judgeName"></p>
+    <p class="judge-desc" id="judgeDesc"></p>
+  </div>
+  <h1 id="title">법정 소환장이 도착했어요</h1>
+  <div class="topic" id="topic" hidden><small>사건</small><span id="topicText"></span></div>
+  <p id="lead">상대가 당신을 <b>판사님 얘가요</b> 법정에 소환했어요.<br>앱에서 내 입장을 쓰면 판사가 바로 판결해요.</p>
+  <p class="warn">늦으면 상대 이야기만으로 판결이 날 수 있어요.</p>
   <a id="open" class="btn primary" href="#">앱에서 소환장 열기</a>
   <a id="install" class="btn secondary" href="#">앱 설치하기</a>
-  <p class="note">앱이 없으면 설치 후 처음 열 때 소환장이 자동으로 열려요.<br>판결이 끝난 사건은 7일 뒤 지워져요.</p>
+  <p class="note">앱이 없으면 설치 후 처음 열 때 소환장이 자동으로 열려요.<br>상대의 입장은 판결이 나온 뒤에 볼 수 있어요. 판결이 끝난 사건은 7일 뒤 지워져요.</p>
 </main>
 <script>
-  var id = new URLSearchParams(location.search).get("id") || "";
+  var q = new URLSearchParams(location.search);
+  var id = q.get("id") || "";
   if (!/^[A-Za-z0-9]{20}$/.test(id)) id = "";
+  var JUDGES = {
+    gu: {name: "구지람", desc: "엄격한 호통파 · 선 넘은 쪽이 진다"},
+    gong: {name: "공감혜", desc: "다정한 공감파 · 마음을 더 다치게 한 쪽이 진다"},
+    no: {name: "노감정", desc: "냉정한 논리파 · 말과 약속을 어긴 쪽이 진다"}
+  };
+  var j = q.get("j") || "";
+  var from = (q.get("n") || "").trim().slice(0, 10);
+  var topic = (q.get("t") || "").trim().slice(0, 30);
+  var box = document.getElementById("judges");
+  function addImg(code, cls) {
+    var img = document.createElement("img");
+    img.src = "/img/judge_" + code + "_base.webp";
+    img.alt = JUDGES[code].name + " 판사";
+    if (cls) img.className = cls;
+    img.onerror = function () {
+      img.remove();
+      if (!box.querySelector("img")) box.innerHTML = '<div style="font-size:96px;line-height:190px">⚖️</div>';
+    };
+    box.appendChild(img);
+  }
+  if (JUDGES[j]) {
+    addImg(j, "one");
+    document.getElementById("judgeInfo").hidden = false;
+    document.getElementById("judgeName").textContent = JUDGES[j].name + " 판사가 기다리고 있어요";
+    document.getElementById("judgeDesc").textContent = JUDGES[j].desc;
+  } else {
+    ["gu", "gong", "no"].forEach(function (c) { addImg(c); });
+  }
+  if (from) {
+    document.getElementById("title").textContent = from + "님이 당신을 법정에 소환했어요";
+  }
+  if (topic) {
+    document.getElementById("topic").hidden = false;
+    document.getElementById("topicText").textContent = topic;
+    var lead = document.getElementById("lead");
+    lead.textContent = "앱에서 내 입장을 쓰면 판사가 바로 판결해요.";
+  }
   var pkg = "com.dorans.pansanim";
   var store = "https://play.google.com/store/apps/details?id=" + pkg +
     (id ? "&referrer=" + encodeURIComponent("case=" + id) : "");
